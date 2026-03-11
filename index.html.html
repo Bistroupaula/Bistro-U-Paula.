@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bistro U Paula – Záryby u Labe</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brown-dark: #2c1a0e;
+    --brown-mid: #5c3317;
+    --brown-light: #8b5e3c;
+    --orange: #d46a1a;
+    --orange-bright: #f07d20;
+    --cream: #f5ead8;
+    --cream-dark: #e8d5b5;
+    --text-dark: #1a0f06;
+    --text-mid: #4a2f1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(44, 26, 14, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--orange);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--orange-bright); }
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    color: var(--cream-dark);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--orange-bright); }
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-toggle span { width: 25px; height: 2px; background: var(--cream); display: block; transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--brown-dark);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(212,106,26,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(92,51,23,0.4) 0%, transparent 50%),
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.01) 2px,
+        rgba(255,255,255,0.01) 4px
+      );
+  }
+  .hero-wood {
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 60px,
+        rgba(92,51,23,0.08) 60px,
+        rgba(92,51,23,0.08) 62px
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 120px,
+        rgba(44,26,14,0.15) 120px,
+        rgba(44,26,14,0.15) 122px
+      );
+  }
+  .hero-river {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 200px;
+    background: linear-gradient(to top, rgba(30,60,90,0.3), transparent);
+  }
+  .hero-content {
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+    max-width: 800px;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    animation: fadeDown 0.8s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    letter-spacing: -1px;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--orange-bright);
+  }
+  .hero-tagline {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1.25rem;
+    color: var(--cream-dark);
+    margin: 1.5rem 0;
+    opacity: 0.85;
+    animation: fadeDown 0.8s ease 0.4s both;
+  }
+  .hero-rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s ease 0.5s both;
+  }
+  .stars { color: var(--orange-bright); font-size: 1.3rem; letter-spacing: 2px; }
+  .rating-text { color: var(--cream-dark); font-size: 1rem; }
+  .rating-text strong { color: var(--cream); }
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.8s ease 0.6s both;
+  }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 3px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-bright); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    border: 2px solid rgba(245,234,216,0.4);
+    border-radius: 3px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.3s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { border-color: var(--orange-bright); color: var(--orange-bright); transform: translateY(-2px); }
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--cream-dark);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.6;
+    animation: bounce 2s infinite;
+  }
+  .hero-scroll::after {
+    content: '↓';
+    font-size: 1.2rem;
+  }
+
+  /* SECTIONS COMMON */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    color: var(--brown-dark);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--orange); }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-text p {
+    font-family: 'Lora', serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-mid);
+    margin-bottom: 1.5rem;
+  }
+  .about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--cream-dark);
+    border-left: 3px solid var(--orange);
+    border-radius: 0 4px 4px 0;
+  }
+  .feature-icon { font-size: 1.5rem; }
+  .feature-text { font-size: 0.95rem; font-weight: 600; color: var(--brown-mid); }
+  .about-visual {
+    position: relative;
+  }
+  .about-card {
+    background: var(--brown-dark);
+    border-radius: 6px;
+    padding: 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(212,106,26,0.05) 10px,
+      rgba(212,106,26,0.05) 20px
+    );
+  }
+  .about-card-emoji { font-size: 5rem; display: block; margin-bottom: 1.5rem; }
+  .about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--cream);
+    margin-bottom: 1rem;
+  }
+  .about-card p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: var(--cream-dark);
+    opacity: 0.8;
+    line-height: 1.7;
+  }
+  .about-stat {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(245,234,216,0.1);
+    position: relative;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--orange-bright);
+    display: block;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--cream-dark); opacity: 0.7; letter-spacing: 1px; }
+
+  /* MENU */
+  .menu-section { background: var(--brown-dark); position: relative; overflow: hidden; }
+  .menu-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent 0, transparent 80px,
+      rgba(255,255,255,0.02) 80px, rgba(255,255,255,0.02) 82px
+    );
+  }
+  .menu-section .section-title { color: var(--cream); }
+  .menu-section .section-label { color: var(--orange-bright); }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .menu-card {
+    background: rgba(245,234,216,0.05);
+    border: 1px solid rgba(245,234,216,0.1);
+    border-radius: 6px;
+    padding: 2rem;
+    transition: transform 0.3s, background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), var(--orange-bright));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+  .menu-card:hover { transform: translateY(-4px); background: rgba(245,234,216,0.08); }
+  .menu-card:hover::after { transform: scaleX(1); }
+  .menu-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .menu-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .menu-card p {
+    font-size: 0.9rem;
+    color: rgba(245,234,216,0.6);
+    line-height: 1.6;
+  }
+  .menu-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.3rem 0.8rem;
+    background: rgba(212,106,26,0.2);
+    color: var(--orange-bright);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+
+  /* REVIEWS */
+  .reviews { background: var(--cream-dark); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .review-card {
+    background: var(--cream);
+    border-radius: 6px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(44,26,14,0.08);
+    border-top: 3px solid var(--orange);
+    transition: transform 0.3s;
+  }
+  .review-card:hover { transform: translateY(-3px); }
+  .review-stars { color: var(--orange-bright); font-size: 1.1rem; margin-bottom: 1rem; }
+  .review-text {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-mid);
+    margin-bottom: 1.5rem;
+  }
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .review-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--brown-mid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: var(--cream);
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+  .review-name { font-weight: 600; font-size: 0.95rem; color: var(--brown-dark); }
+  .review-date { font-size: 0.8rem; color: var(--brown-light); }
+  .reviews-total {
+    text-align: center;
+    margin-top: 3rem;
+    padding: 2rem;
+    background: var(--brown-dark);
+    border-radius: 6px;
+    color: var(--cream);
+  }
+  .reviews-total .big-rating {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--orange-bright);
+    line-height: 1;
+  }
+  .reviews-total p { font-family: 'Lora', serif; font-style: italic; opacity: 0.7; margin-top: 0.5rem; }
+
+  /* INFO */
+  .info { background: var(--cream); }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .info-card {
+    padding: 2.5rem;
+    background: var(--brown-dark);
+    border-radius: 6px;
+    color: var(--cream);
+    text-align: center;
+  }
+  .info-card-icon { font-size: 3rem; margin-bottom: 1.5rem; display: block; }
+  .info-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--orange-bright);
+    margin-bottom: 1rem;
+  }
+  .info-card p, .info-card ul {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(245,234,216,0.75);
+  }
+  .info-card ul { list-style: none; }
+  .info-card ul li::before { content: '✓ '; color: var(--orange); }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.9rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-row .day { color: rgba(245,234,216,0.6); }
+  .hours-row .time { color: var(--cream); font-weight: 600; }
+  .open-badge {
+    display: inline-block;
+    background: #2d6a2d;
+    color: #90ee90;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--brown-mid); }
+  .contact .section-title { color: var(--cream); }
+  .contact .section-label { color: var(--orange-bright); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .contact-info { }
+  .contact-item {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 50px; height: 50px;
+    background: rgba(212,106,26,0.2);
+    border: 1px solid var(--orange);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .contact-detail h4 {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange-bright);
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+  .contact-detail p, .contact-detail a {
+    color: var(--cream);
+    font-size: 1.05rem;
+    font-family: 'Lora', serif;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-detail a:hover { color: var(--orange-bright); }
+  .map-placeholder {
+    background: rgba(44,26,14,0.5);
+    border: 1px solid rgba(245,234,216,0.1);
+    border-radius: 6px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    text-align: center;
+    padding: 2rem;
+  }
+  .map-placeholder span { font-size: 4rem; }
+  .map-placeholder p {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: rgba(245,234,216,0.6);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .map-placeholder a {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background: var(--orange);
+    color: var(--cream);
+    text-decoration: none;
+    border-radius: 3px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: background 0.3s;
+  }
+  .map-placeholder a:hover { background: var(--orange-bright); }
+
+  /* FOOTER */
+  footer {
+    background: var(--brown-dark);
+    padding: 3rem 2rem 2rem;
+    border-top: 3px solid var(--orange);
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--cream);
+  }
+  .footer-logo em { font-style: italic; color: var(--orange-bright); }
+  .footer-logo p {
+    font-size: 0.8rem;
+    color: rgba(245,234,216,0.4);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 0.3rem;
+    font-family: 'Source Sans 3', sans-serif;
+  }
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .footer-links a {
+    color: rgba(245,234,216,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--orange-bright); }
+  .footer-copy {
+    width: 100%;
+    text-align: center;
+    padding-top: 2rem;
+    margin-top: 2rem;
+    border-top: 1px solid rgba(245,234,216,0.05);
+    font-size: 0.8rem;
+    color: rgba(245,234,216,0.25);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--brown-dark); padding: 1rem 2rem; gap: 1rem; }
+    .nav-links.open { display: flex; }
+    .nav-toggle { display: flex; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 4rem 1.5rem; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links { flex-wrap: wrap; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Bistro <span>U Paula</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">O nás</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Recenze</a></li>
+    <li><a href="#info">Provoz</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-wood"></div>
+  <div class="hero-river"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚴 Záryby · Přímo u Labe</div>
+    <h1>Bistro<br><em>U Paula</em></h1>
+    <p class="hero-tagline">Chuť domova na břehu řeky — od rána do noci</p>
+    <div class="hero-rating">
+      <span class="stars">★★★★★</span>
+      <span class="rating-text"><strong>4,3</strong> · 208 recenzí · 100–200 Kč</span>
+    </div>
+    <div class="hero-btns">
+      <a href="tel:776350271" class="btn-primary">📞 Zavolat</a>
+      <a href="https://maps.google.com/?q=Bistro+U+Paula+Záryby" target="_blank" class="btn-secondary">🗺️ Trasa</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scrollovat</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p class="section-label">Náš příběh</p>
+        <h2 class="section-title">Přímo tam,<br>kde Labe <em>volá</em></h2>
+        <p>Bistro U Paula stojí přesně tam, kde chcete být — na břehu Labe, kousek od slavné cyklostezky č. 19, kde se každý den setkávají cyklisté, turisté i místní. Místo, kde si odpočinete, nabijete energie a zase vyrazíte dál.</p>
+        <p>Nabízíme poctivé jídlo za férové ceny, čepované pivo Holba přímo z tanku a atmosféru, která vás přiměje zapomenout na čas. Žádné přetvářky, jen opravdové bistro u vody.</p>
+        <div class="about-features">
+          <div class="feature-item">
+            <span class="feature-icon">🚴</span>
+            <span class="feature-text">Na cyklostezce č. 19 — ideální zastávka</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🌊</span>
+            <span class="feature-text">Výhled na Labe — jedinečná atmosféra</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon">🍺</span>
+            <span class="feature-text">Čepované Holba pivo z tanku</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual fade-in">
+        <div class="about-card">
+          <span class="about-card-emoji">🏡</span>
+          <h3>U Paula je to jako doma</h3>
+          <p>"Zastavíte se jen na pivo, a nakonec strávíte odpoledne s výhledem na řeku. To se u nás stává každý den."</p>
+          <div class="about-stat">
+            <div class="stat-item">
+              <span class="stat-num">208</span>
+              <span class="stat-label">Recenzí</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">4,3</span>
+              <span class="stat-label">Hodnocení</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">22:00</span>
+              <span class="stat-label">Zavírací</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <p class="section-label">Co nabízíme</p>
+    <h2 class="section-title" style="color:var(--cream)">Poctivé <em>menu</em></h2>
+    <div class="menu-grid">
+      <div class="menu-card fade-in">
+        <span class="menu-emoji">🍺</span>
+        <h3>Holba – Ryzí Pivo</h3>
+        <p>Tradiční české pivo z Horb V Polabí. Čepované přímo z tanku, vždy čerstvé a dokonale vychlazené. Ideální po výletu na kole.</p>
+        <span class="menu-tag">Točené pivo</span>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-emoji">🥤</span>
+        <h3>Lediva Trist</h3>
+        <p>Osvěžující nápoj pro ty, kteří si dávají pauzu od piva nebo hledají lehkou alternativu. Skvěle chladí i v letních vedrech u Labe.</p>
+        <span class="menu-tag">Nápoje</span>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-emoji">🌭</span>
+        <h3>Klobása s chlebem</h3>
+        <p>Klasika, která nikdy nezklame. Pořádná klobása s čerstvým chlebem — jednoduchá, poctivá a sytá. Přesně to, co potřebujete na cestě.</p>
+        <span class="menu-tag">Jídlo</span>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-emoji">🥖</span>
+        <h3>Denní nabídka</h3>
+        <p>Každý den připravujeme čerstvé pokrmy podle sezóny a dostupnosti surovin. Ptejte se obsluhy na aktuální nabídku dne.</p>
+        <span class="menu-tag">Denní menu</span>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-emoji">☕</span>
+        <h3>Teplé nápoje</h3>
+        <p>Káva, čaj nebo horká čokoláda — pro ty, kteří potřebují zahřát po ranní jízdě na kole nebo si prostě chtějí v klidu posedět.</p>
+        <span class="menu-tag">Nápoje</span>
+      </div>
+      <div class="menu-card fade-in">
+        <span class="menu-emoji">🎉</span>
+        <h3>Více v nabídce</h3>
+        <p>Naše menu se mění a roste. Zavolejte nebo přijeďte osobně a zjistěte, co dnes vaříme. Vždy se snažíme překvapit.</p>
+        <span class="menu-tag">Sezonní</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <p class="section-label">Co říkají hosté</p>
+    <h2 class="section-title">Recenze <em>zákazníků</em></h2>
+    <div class="reviews-grid">
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Skvělé místo na zastávku při výletu na kole. Klobása výborná, pivo studené a perfektně načepované. Přijdeme znovu!"</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Martin K.</div>
+            <div class="review-date">Únor 2025</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Nádherná poloha přímo u řeky, příjemná obsluha a výborné ceny. Bistro U Paula je naše oblíbená zastávka na Labské cyklostezce."</p>
+        <div class="review-author">
+          <div class="review-avatar">L</div>
+          <div>
+            <div class="review-name">Lenka M.</div>
+            <div class="review-date">Červen 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card fade-in">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Poctivé jídlo, příjemná atmosféra. Holba tu chutná úplně jinak než jinde — možná je to díky tomu výhledu na Labe. Doporučuji každému cyklistovi."</p>
+        <div class="review-author">
+          <div class="review-avatar">T</div>
+          <div>
+            <div class="review-name">Tomáš P.</div>
+            <div class="review-date">Srpen 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-total fade-in">
+      <div class="big-rating">4,3</div>
+      <div class="stars" style="font-size:1.5rem; margin: 0.5rem 0;">★★★★★</div>
+      <p>Na základě 208 recenzí na Google Maps</p>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info" id="info">
+  <div class="container">
+    <p class="section-label">Praktické informace</p>
+    <h2 class="section-title">Provozní <em>doba & služby</em></h2>
+    <div class="info-grid">
+      <div class="info-card fade-in">
+        <span class="info-card-icon">🕐</span>
+        <h3>Otevírací doba</h3>
+        <span class="open-badge">● OTEVŘENO</span>
+        <div class="hours-row"><span class="day">Pondělí – Pátek</span><span class="time">10:00 – 22:00</span></div>
+        <div class="hours-row"><span class="day">Sobota</span><span class="time">9:00 – 22:00</span></div>
+        <div class="hours-row"><span class="day">Neděle</span><span class="time">9:00 – 22:00</span></div>
+        <div class="hours-row"><span class="day">Zavírací čas</span><span class="time">22:00</span></div>
+      </div>
+      <div class="info-card fade-in">
+        <span class="info-card-icon">🍽️</span>
+        <h3>Možnosti obsluhy</h3>
+        <ul>
+          <li>Jídlo na místě</li>
+          <li>Drive-through</li>
+          <li>Bezkontaktní rozvoz</li>
+          <li>Platba kartou</li>
+        </ul>
+      </div>
+      <div class="info-card fade-in">
+        <span class="info-card-icon">💰</span>
+        <h3>Ceny</h3>
+        <p>Průměrná cena na osobu</p>
+        <p style="font-size:2.5rem; font-family:'Playfair Display',serif; color:var(--orange-bright); margin:1rem 0;">100–200 Kč</p>
+        <p>Férové ceny pro každého — ať přijede na kole nebo autem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label">Kde nás najdete</p>
+    <h2 class="section-title">Kontakt <em>& lokace</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info fade-in">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail">
+            <h4>Adresa</h4>
+            <p>Přímo u Labe, Mezi obcí<br>Cyklostezka č. 19<br>17000 Záryby</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail">
+            <h4>Telefon</h4>
+            <a href="tel:776350271">776 350 271</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-detail">
+            <h4>Otevírací doba</h4>
+            <p>Otevřeno · Zavírá ve 22:00</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🚴</div>
+          <div class="contact-detail">
+            <h4>Jak nás najdete</h4>
+            <p>Jedete po cyklostezce č. 19 podél Labe — nemůžete nás minout. Parkování dostupné.</p>
+          </div>
+        </div>
+      </div>
+      <div class="map-placeholder fade-in">
+        <span>🗺️</span>
+        <p>Bistro U Paula · Záryby<br>Přímo u Labe na cyklostezce č. 19</p>
+        <a href="https://maps.google.com/?q=Bistro+U+Paula,+Záryby" target="_blank">Otevřít v Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      Bistro <em>U Paula</em>
+      <p>Záryby · Přímo u Labe</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">O nás</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Recenze</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">
+    © 2025 Bistro U Paula · Záryby · <a href="tel:776350271" style="color:inherit; text-decoration:none;">776 350 271</a>
+  </div>
+</footer>
+
+<script>
+  // Mobile nav
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
